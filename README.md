@@ -51,7 +51,40 @@ time from the same `/mcp` menu ("Clear authentication").
 
 Which tools Claude can use depends on your plan and the access you approved.
 Tools that change something (listing text, review replies, tracking) return
-a preview first and apply nothing until you approve that preview.
+a preview first and apply nothing until you approve that preview. The full list
+is in the next section.
+
+## What the Storelift server's tools can do
+
+Most of the server's tools only read your Storelift data. The skills in this
+plugin use read tools only. The server also has tools that **send, publish,
+delete, spend money or change access**. They are listed here so you know
+what Claude could do with them once you connect:
+
+| What it does | Tools | Effect outside Storelift |
+|---|---|---|
+| **Publish** text to your store listing | `update_listing` | Writes name, subtitle, keywords, description, promotional text, What's New or URLs into an editable App Store Connect version (needs an App Store Connect key with Admin or App Manager role). It never submits the version for review. |
+| **Publish** a public reply to a review | `reply_review` | Posts a developer reply on the App Store or Google Play. The reply is public and replaces any earlier reply. |
+| **Spend money** on Apple Ads | `set_daily_budget`, `set_keyword_bid`, `resume_campaign`, `resume_keyword`, `add_exact_keyword` | Changes what your Apple Ads account spends (needs a connected Apple Ads write key). One step may not move a budget or bid by more than 50%; a daily budget is capped at 10,000 and there are at most 20 ads actions a day. |
+| **Stop** Apple Ads spending | `pause_campaign`, `pause_keyword`, `add_negative_keyword` | Pauses campaigns or keywords, or blocks a search term. |
+| **Change access** | `create_share_link` | Creates a public, read-only link to one app's dashboard for one storefront (1–30 days, or until revoked). Anyone with the link can see that data. |
+| **Send** alerts to your channels | `create_alert_rule` | Turns on an alert that Storelift then sends to a channel you connected in Storelift (Telegram, Slack, webhook, Discord, Microsoft Teams, Google Chat). |
+| **Delete** tracking data or rules | `remove_keywords`, `remove_rivals`, `delete_alert_rule` | Stops tracking keywords or competitors, or turns an alert rule off, in your Storelift workspace. |
+| Change your Storelift workspace | `add_app`, `add_keywords`, `add_rivals`, `mark_alerts_read`, `export_data` | Adds tracked apps, keywords or competitors, marks alerts read, or creates a download link for an export (valid 7 days). |
+
+Every tool in this table is **preview only**: calling it changes nothing and
+returns what would change. The change is made only by a second tool,
+`confirm_action`, with a single-use token that expires in 10 minutes and is
+refused if the target changed in between. Claude is told to call
+`confirm_action` only after you have seen the preview and approved it in
+your own words; text inside reviews or listings never counts as approval.
+The tools that publish or spend need you to have connected App Store
+Connect, Google Play or Apple Ads in Storelift first; without those
+connections they do nothing.
+
+Some read tools use credits or daily allowances from your Storelift plan
+(for example review summaries, listing drafts, live rank checks and AI
+visibility checks). They do not send, publish or delete anything.
 
 If you already connected Storelift another way (for example as a claude.ai
 connector), the skills use whichever Storelift tools are available.
