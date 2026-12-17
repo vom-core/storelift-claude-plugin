@@ -1,0 +1,15 @@
+{
+  "name": "storelift",
+  "description": "Storelift plugins for Claude Code.",
+  "owner": {
+    "name": "Vomcore",
+    "email": "hello@storelift.net"
+  },
+  "plugins": [
+    {
+      "name": "storelift",
+      "source": "./",
+      "description": "Listing text audit, App Store review risk check and weekly ASO review, connected to Storelift."
+    }
+  ]
+}
