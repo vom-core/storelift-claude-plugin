@@ -6,7 +6,7 @@ ranks, rivals and reviews while it works.
 
 | Skill | What it does | Without a Storelift connection |
 |---|---|---|
-| `listing-audit` | Checks name, subtitle, keyword field, promotional text and description against each store's character limits, finds wasted room in the iOS keyword field (spaces, repeats, words already in the name or subtitle, plurals, filler words) and flags wording the stores object to. | Works fully on the text you give it, with a bundled offline checker. Keyword coverage needs the connection. |
+| `listing-audit` | Checks name, subtitle, keyword field, promotional text and description against each store's character limits, finds wasted room in the iOS keyword field (spaces, repeats, words already in the name or subtitle, plurals, filler words) and flags wording the stores object to. | Works fully on the text you give it, using the limits and word lists in the skill's reference file. Keyword coverage needs the connection. |
 | `rejection-check` | Goes through the patterns that most often send an iOS app back before you submit: in-app purchases that fail in review, crashes, tracking prompts, paywall price display, Terms of Use, subscription groups, screenshots, spam, permission screens, rating prompts. | Works fully as a checklist against your code, settings and text. With the connection it also reads your live listing. |
 | `weekly-aso` | A weekly review for one app: rank moves, listing changes, rivals above you, new reviews, ending in three tasks for the week, each with its evidence. | Works on rank notes, exports and reviews you paste in. Rank history, rivals and the weekly plan need the connection. |
 
@@ -20,7 +20,6 @@ name: `/storelift:listing-audit`, `/storelift:rejection-check`,
 - For the data parts: a Storelift account on a plan that includes MCP. MCP
   is part of the Pro plan and higher; the Free plan does not include it.
   Current plans are on [storelift.net/pricing](https://storelift.net/pricing/).
-- For the offline listing checker: Python 3 (standard library only).
 
 ## Install
 
@@ -102,9 +101,9 @@ connector), the skills use whichever Storelift tools are available.
 
 ## What runs where
 
-- **Offline checker** (`skills/listing-audit/scripts/check_listing.py`): runs
-  on your machine with Python, reads the JSON file Claude writes from the
-  text you gave, prints the result. No network access, writes nothing.
+- **Skills** (`skills/`): instructions and reference lists for Claude. The
+  plugin ships no scripts or programs. The listing check runs in Claude on
+  the text you give it.
 - **Storelift MCP server** (`https://storelift.net/mcp`): the only network
   destination of this plugin. Claude sends it the requests the skills make,
   such as your app id, the storefront, and listing drafts you ask it to

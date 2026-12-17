@@ -11,11 +11,17 @@
   "homepage": "https://storelift.net/mcp-server/",
   "repository": "https://github.com/vom-core/storelift-claude-plugin",
   "license": "MIT",
-  "keywords": ["aso", "app-store", "google-play", "app-review", "keywords", "metadata"],
-  "icon": "./assets/icon.png",
+  "keywords": [
+    "aso",
+    "app-store",
+    "google-play",
+    "app-review",
+    "keywords",
+    "metadata"
+  ],
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://storelift.net/guide/storelift-mcp-claude-code/",
   "supportUrl": "https://storelift.net/contact/",
   "privacyPolicyUrl": "https://storelift.net/privacy/",
-  "termsOfServiceUrl": "https://storelift.net/terms/",
-  "network": { "hosts": ["storelift.net"] }
+  "termsOfServiceUrl": "https://storelift.net/terms/"
 }

@@ -27,38 +27,23 @@ Also ask, when it matters and the user knows:
 
 Check one locale at a time. If the user gives several, run each separately.
 
-## 2. Run the offline check (always available)
+## 2. Run the check (always available)
 
-Write the text to a temporary JSON file and run the bundled script. It uses
-the Python standard library only, makes no network calls and writes nothing.
+Read [reference/rules.md](reference/rules.md). It holds every character
+limit and word list this check uses. Then go field by field:
 
-```bash
-python3 "${CLAUDE_SKILL_DIR}/scripts/check_listing.py" /path/to/listing.json
-```
-
-If `${CLAUDE_SKILL_DIR}` was not substituted, the script is at
-`skills/listing-audit/scripts/check_listing.py` inside this plugin.
-
-Input shape (leave out fields the user did not give):
-
-```json
-{
-  "store": "ios",
-  "fields": {
-    "name": "...", "subtitle": "...", "keywords": "...",
-    "promo": "...", "description": "...", "whats_new": "..."
-  },
-  "competitors": ["..."],
-  "iaps": ["..."],
-  "subscription": true
-}
-```
-
-For Google Play use `"store": "play"` and the fields `title`, `short`,
-`full`, `release_notes`.
-
-If Python is not available, count characters yourself with care (count
-code points, not bytes) and say that the counts were made by hand.
+1. **Count characters exactly.** Count Unicode code points, not bytes. If
+   you can run code, count with a one-line command (for example Python's
+   `len()` on each field, and `len(text.encode("utf-8"))` for the App Store
+   keyword field) instead of counting by eye. If you counted by hand, say so.
+2. **Check the wording** of each field against the lists in the reference,
+   as whole words, case-insensitive. Use the severity the reference gives
+   for that field.
+3. **Check the keyword field** (App Store) for wasted room: spaces around
+   commas, repeats, words already in the name or subtitle, the app's own
+   name, singular and plural pairs, generic words.
+4. If the app sells subscriptions, check the description for a Terms of Use
+   link and the in-app purchase names for price or trial words.
 
 ## 3. Read the result correctly
 
@@ -108,7 +93,7 @@ Never report the last two as the same thing, and never as zero.
 Never estimate search popularity or difficulty yourself. If there is no
 measurement for a word, say so.
 
-If the tools are not available, finish the offline check and say in one
+If the tools are not available, finish the check and say in one
 line that keyword coverage needs the Storelift connection (MCP is on paid
 Storelift plans; the Free plan does not include it).
 

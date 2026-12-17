@@ -61,20 +61,13 @@ Code checks you can do directly when the project is open:
 
 ## 3. Listing text
 
-Run the store text through the offline checker that ships with this plugin:
+Check the store text with the rules in the `listing-audit` skill's
+reference, [../listing-audit/reference/rules.md](../listing-audit/reference/rules.md):
+character limits, price and ranking words, other platforms and brands, and,
+when the app sells subscriptions, a Terms of Use link in the description
+(3.1.2) and no price or trial words in purchase names (2.3.2).
 
-```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/listing-audit/scripts/check_listing.py" /path/to/listing.json
-```
-
-If the variable was not substituted, the script is at
-`skills/listing-audit/scripts/check_listing.py` inside this plugin. The
-input shape is in the `listing-audit` skill. Pass `"subscription": true` and
-the in-app purchase display names in `"iaps"` when they apply: the checker
-then also looks for a missing Terms of Use link (3.1.2) and price or trial
-words in purchase names (2.3.2).
-
-Remember text the checker cannot see: screenshot captions, promoted
+Remember text that is not in the listing fields: screenshot captions, promoted
 in-app purchase images, In-App Event text and the App Review notes for each
 in-app purchase.
 
